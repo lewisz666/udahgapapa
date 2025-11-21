@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TopUpZone - Pembayaran</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 1.5em;
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      background-color: #1e293b;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .container h2 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 30px;
+    }
+
+    .order-summary {
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .order-summary p {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #475569;
+      padding-bottom: 5px;
+    }
+
+    .payment-section {
+      text-align: center;
+    }
+
+    .payment-section img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      margin: 20px 0;
+      border: 3px solid #38bdf8;
+    }
+
+    .countdown {
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #facc15;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #38bdf8;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      border-radius: 8px;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0ea5e9;
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>TopUpZone</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="topup.html">Top Up</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- CONTAINER -->
+  <div class="container">
+    <h2>Pembayaran Pesanan</h2>
+
+    <!-- RINGKASAN PESANAN -->
+    <div class="order-summary">
+      <p><strong>Game</strong> <span>Mobile Legends</span></p>
+      <p><strong>ID Player</strong> <span>215746281</span></p>
+      <p><strong>Nominal</strong> <span>257 Diamonds</span></p>
+      <p><strong>Harga</strong> <span>Rp 65.000</span></p>
+      <p><strong>Metode Pembayaran</strong> <span>QRIS</span></p>
+      <p><strong>Email/WA</strong> <span>example@gmail.com</span></p>
+    </div>
+
+    <!-- QRIS -->
+    <div class="payment-section">
+      <h3>Scan QRIS untuk Membayar</h3>
+      <img src="https://i.ibb.co/mc1QKvw/qris-example.png" alt="QRIS Code">
+      <div class="countdown">Sisa waktu pembayaran: <span id="timer">05:00</span></div>
+      <button id="confirmBtn">Saya Sudah Bayar</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 TopUpZone. All rights reserved.
+  </footer>
+
+  <script>
+    // Countdown 5 menit
+    let timeLeft = 300; // 5 menit dalam detik
+    const timerElement = document.getElementById('timer');
+    const interval = setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      timeLeft--;
+      if (timeLeft < 0) {
+        clearInterval(interval);
+        timerElement.textContent = "Waktu habis!";
+        document.getElementById('confirmBtn').disabled = true;
+        document.getElementById('confirmBtn').textContent = "Waktu Habis";
+      }
+    }, 1000);
+
+    // Tombol konfirmasi pembayaran
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      alert("Pembayaran sedang diverifikasi. Silakan tunggu beberapa menit.");
+      window.location.href = "status.html";
+    });
+  </script>
+
+</body>
+</html>

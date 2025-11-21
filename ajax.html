@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dasar </title>
+</head>
+<body>
+    <h1>Profile GitHub</h1>
+
+    <div id="hasil"></div>
+    <button onclick="loadContent()">jalankan konten</button>
+
+    <script>
+        function loadContent(){
+            var xhr = new XMLHttpRequest();
+            var url = "https://api.github.com/users/lewisz666";
+
+            xhr.onreadystatechange = function(){
+                if(this.readyState == 4 && this.status == 200){
+                    var data = JSON.parse(this.responseText);
+
+                    document.getElementById("hasil").innerHTML = `
+                        <h3>${data.name}</h3>
+                        <img src="${data.avatar_url}" width="120" style="border-radius:8px">
+                        <p><strong>Username:</strong> ${data.login}</p>
+                        <p><strong>Bio:</strong> ${data.bio}</p>
+                        <p><strong>Follower:</strong> ${data.followers}</p>
+                        <p><strong>Following:</strong> ${data.following}</p>
+                        <p><strong>Repos:</strong> ${data.public_repos}</p>
+                    `;
+                }
+            };
+
+            xhr.open("GET", url, true);
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

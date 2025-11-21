@@ -1,0 +1,271 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TopUpZone - Form Top Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 1.5em;
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 60px auto;
+      background-color: #1e293b;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .container h2 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      background-color: #334155;
+      color: white;
+      font-size: 1em;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .price-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .price-box {
+      background-color: #334155;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .price-box:hover {
+      background-color: #475569;
+      border-color: #38bdf8;
+    }
+
+    .price-box.active {
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: #38bdf8;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      border-radius: 8px;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0ea5e9;
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TopUpZone</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="#">Daftar Game</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Form Top Up Game</h2>
+
+    <div class="form-group">
+      <label for="game">Pilih Game</label>
+      <select id="game">
+        <option value="mlbb">Mobile Legends</option>
+        <option value="ff">Free Fire</option>
+        <option value="valorant">Valorant</option>
+        <option value="genshin">Genshin Impact</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="idPlayer">ID Player / User ID</label>
+      <input type="text" id="idPlayer" placeholder="Masukkan ID Player kamu">
+    </div>
+
+    <div class="form-group">
+      <label for="server">Server (Opsional)</label>
+      <input type="text" id="server" placeholder="Contoh: 2157">
+    </div>
+
+    <div class="form-group">
+      <label>Pilih Nominal Top Up</label>
+      <div class="price-options">
+        <div class="price-box">WDP</div>
+        <div class="price-box">170 Diamonds</div>
+        <div class="price-box">257 Diamonds</div>
+        <div class="price-box">344 Diamonds</div>
+        <div class="price-box">429 Diamonds</div>
+        <div class="price-box">514 Diamonds</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pembayaran">Metode Pembayaran</label>
+      <select id="pembayaran">
+        <option value="qris">QRIS</option>
+        <option value="dana">DANA</option>
+        <option value="ovo">OVO</option>
+        <option value="gopay">GoPay</option>
+        <option value="transfer">Transfer Bank</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email / Nomor WhatsApp</label>
+      <input type="text" id="email" placeholder="Masukkan email atau nomor WA">
+    </div>
+
+    <button id="btnTopUp">Lanjutkan Pembayaran</button>
+  </div>
+
+  <footer>
+    &copy; 2025 TopUpZone. All rights reserved.
+  </footer>
+
+  <script>
+  const boxes = document.querySelectorAll('.price-box');
+  let selectedNominal = "";
+
+  boxes.forEach(box => {
+    box.addEventListener('click', () => {
+      boxes.forEach(b => b.classList.remove('active'));
+      box.classList.add('active');
+      selectedNominal = box.innerText;
+    });
+  });
+
+  document.getElementById('btnTopUp').addEventListener('click', () => {
+    const game = document.getElementById('game').value;
+    const id = document.getElementById('idPlayer').value;
+    const server = document.getElementById('server').value;
+    const payment = document.getElementById('pembayaran').value;
+    const contact = document.getElementById('email').value;
+
+    if (!id || !selectedNominal) {
+      alert("Lengkapi semua data terlebih dahulu!");
+      return;
+    }
+
+    const params = new URLSearchParams({
+      game,
+      id,
+      server,
+      payment,
+      contact,
+      nominal: selectedNominal
+    });
+
+    window.location.href = `payment.html?${params.toString()}`;
+  });
+  {
+    const boxes = document.querySelectorAll('.price-box');
+    boxes.forEach(box => {
+      box.addEventListener('click', () => {
+        boxes.forEach(b => b.classList.remove('active'));
+        box.classList.add('active');
+      });
+    });
+  }
+
+    document.getElementById('btnTopUp').addEventListener('click', () => {
+      const game = document.getElementById('game').value;
+      const id = document.getElementById('idPlayer').value;
+      const payment = document.getElementById('pembayaran').value;
+
+      if (id === "") {
+        alert("Masukkan ID Player terlebih dahulu!");
+      } else {
+        alert(`Top Up ${game.toUpperCase()} untuk ID ${id} dengan pembayaran ${payment} sedang diproses...`);
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>spin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background-color: #f7f7f7;
+    }
+
+    .angka {
+      display: inline-block;
+      font-size: 50px;
+      margin: 10px;
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      background-color: white;
+      border: 3px solid #333;
+      border-radius: 10px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0b7dda;
+    }
+
+    #hasil {
+      font-size: 24px;
+      margin-top: 25px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>spin</h2>
+<div>
+  <div class="angka" id="a1">0</div>
+  <div class="angka" id="a2">0</div>
+  <div class="angka" id="a3">0</div>
+</div>
+
+<br>
+<button onclick="spin()">SPIN</button>
+<p id="hasil"></p>
+
+<script>
+function spin() {
+  let n1 = Math.floor(Math.random() * 9) + 1;
+  let n2 = Math.floor(Math.random() * 9) + 1;
+  let n3 = Math.floor(Math.random() * 9) + 1;
+
+  document.getElementById("a1").textContent = n1;
+  document.getElementById("a2").textContent = n2;
+  document.getElementById("a3").textContent = n3;
+
+  let hasil = document.getElementById("hasil");
+  if (n1 === n2 && n2 === n3) {
+    hasil.innerHTML = "gokillll";
+    hasil.style.color = "green";
+  } else {
+    hasil.innerHTML = "Belum beruntung, coba lagi yaa";
+    hasil.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>

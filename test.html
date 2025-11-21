@@ -1,0 +1,137 @@
+<!-- <!DOCTYPE html>
+<html>
+<body>
+
+<h2>test</h2>
+<li>jeruk</li>
+<li>pisang</li>
+<li>anggur</li>
+<li>melon</li>
+<li>khuldi</li>
+
+<button onclick="ubahWarna()">Ubah warna</button>
+<button onclick="ubahSize()">Ubah ukuran</button>
+
+<script>
+function ubahWarna() {
+  const list = document.getElementsByTagName("li");
+    Array.from(list).forEach(item => {
+        if(item.style.color === "blue") {
+    item.style.color = "black"; 
+        } else {
+            item.style.color ="blue"
+        }
+    });
+}
+
+function ubahSize() {
+  const list = document.getElementsByTagName("li");
+    Array.from(list).forEach(item => {
+        if(item.style.fontSize === "200px") {
+    item.style.fontSize ="16px"}
+    else {
+    item.style.fontSize ="200px"
+
+    }
+    });
+
+} 
+</script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+* {
+margin :0;
+padding :0;
+
+
+
+
+}
+body {
+
+background-color: aqua;
+
+
+}
+h2 {
+    text-align: center;
+}
+.isi {
+text-align: center;
+padding: 5px;
+margin: 10px;
+display: block;
+
+}
+.isi > div {
+margin: 5px;
+
+
+
+}
+input {
+background-color: grey;
+
+}
+
+.btn {
+border: none;
+border-radius: 3px;
+font-size: small;
+
+}
+.btn:hover {
+background-color: cadetblue;
+
+}
+
+
+</style>
+<body>
+    <h2>obj math</h2>
+    <div class="isi">
+<div class="angka1">
+<label>Angka 1:</label>
+<input type="number" id="angka1">
+</div>
+<div class="angka2">
+<label>Angka 2:</label>
+<input type="number" id="angka2">
+</div>
+<button type="button" class="btn" onclick="hasil()">Tampilkan Hasil</button>
+
+<p id="output"></p>
+    </div>
+
+<script>
+function hasil() {
+  let a1 = Number(document.getElementById("angka1").value);
+  let a2 = Number(document.getElementById("angka2").value);
+
+  let pangkat = Math.pow(a1, a2);
+  let akar = Math.sqrt(a1);
+  let bulat = Math.round(a1);
+  let bawah = Math.floor(a1);
+  let atas = Math.ceil(a1);
+
+  document.getElementById("output").innerHTML =
+    a1 + "<sup>" + a2 + "</sup> = " + pangkat + "<br>" +
+    "√" + a1 + " = " + akar + "<br>" +
+    "Pembulatan terdekat dari " + a1 + " = " + bulat + "<br>" +
+    "Pembulatan ke bawah dari " + a1 + " = " + bawah + "<br>" +
+    "Pembulatan ke atas dari " + a1 + " = " + atas;
+}
+</script>
+
+</body>
+</html>

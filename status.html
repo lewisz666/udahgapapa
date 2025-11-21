@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Pesanan - TopUpZone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 1.5em;
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      background-color: #1e293b;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .status-icon {
+      font-size: 70px;
+      margin-bottom: 20px;
+    }
+
+    .success {
+      color: #22c55e;
+    }
+
+    .pending {
+      color: #facc15;
+    }
+
+    .failed {
+      color: #ef4444;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    .order-info {
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .order-info p {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #475569;
+      padding-bottom: 5px;
+    }
+
+    button {
+      background-color: #38bdf8;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      border-radius: 8px;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0ea5e9;
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>TopUpZone</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="topup.html">Top Up</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- STATUS CONTAINER -->
+  <div class="container">
+    <div id="statusIcon" class="status-icon pending">⏳</div>
+    <h2 id="statusTitle">Pesanan Sedang Diproses</h2>
+    <p id="statusDesc">Kami sedang memverifikasi pembayaranmu. Mohon tunggu beberapa menit.</p>
+
+    <div class="order-info" id="orderInfo">
+      <p><strong>Game</strong> <span>Mobile Legends</span></p>
+      <p><strong>ID Player</strong> <span>215746281</span></p>
+      <p><strong>Nominal</strong> <span>257 Diamonds</span></p>
+      <p><strong>Harga</strong> <span>Rp 65.000</span></p>
+      <p><strong>Status</strong> <span id="statusText">Proses</span></p>
+    </div>
+
+    <button id="backHome">Kembali ke Beranda</button>
+  </div>
+
+  <footer>
+    &copy; 2025 TopUpZone. All rights reserved.
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get("status") || "pending";
+
+    const icon = document.getElementById("statusIcon");
+    const title = document.getElementById("statusTitle");
+    const desc = document.getElementById("statusDesc");
+    const statusText = document.getElementById("statusText");
+
+    if (status === "success") {
+      icon.textContent = "✅";
+      icon.className = "status-icon success";
+      title.textContent = "Top Up Berhasil!";
+      desc.textContent = "Pembayaranmu telah diverifikasi dan item sedang dikirim ke akunmu.";
+      statusText.textContent = "Berhasil";
+    } else if (status === "failed") {
+      icon.textContent = "❌";
+      icon.className = "status-icon failed";
+      title.textContent = "Top Up Gagal!";
+      desc.textContent = "Pembayaran tidak ditemukan atau terjadi kesalahan sistem.";
+      statusText.textContent = "Gagal";
+    } else {
+      icon.textContent = "⏳";
+      icon.className = "status-icon pending";
+      title.textContent = "Pesanan Sedang Diproses";
+      desc.textContent = "Kami sedang memverifikasi pembayaranmu. Mohon tunggu beberapa menit.";
+      statusText.textContent = "Proses";
+    }
+
+    document.getElementById("backHome").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+  </script>
+
+</body>
+</html>

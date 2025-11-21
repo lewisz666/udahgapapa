@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math-PakAde</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(ellipse at center, #00ff0d 30%, #ffae00 70%);
+      color: #222;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #0b3954;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      width: 80%;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    th {
+      background: #0b3954;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7faff;
+    }
+
+    button {
+      background: #0b3954;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #086788;
+      transform: scale(1.05);
+    }
+
+    .hasil {
+      text-align: left;
+      margin-top: 20px;
+      line-height: 1.8;
+      background: #eef5ff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Analisis Nilai Siswa</h1>
+
+  <div class="container">
+    <button onclick="analisisNilai()">Mulai Analisis</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function analisisNilai() {
+      let output = document.getElementById("output");
+      output.innerHTML = "";
+
+      let nilai = [];
+      for (let i = 0; i < 10; i++) {
+        nilai.push(Math.floor(Math.random() * 100));
+      }
+
+      let nilaiTertinggi = Math.max(...nilai);
+      let nilaiTerendah = Math.min(...nilai);
+      let total = nilai.reduce((a, b) => a + b, 0);
+      let rata2 = total / nilai.length;
+      let selisih = nilaiTertinggi - nilaiTerendah;
+
+      let tabel = `<table>
+        <tr>
+          <th>No</th>
+          <th>Nilai</th>
+          <th>Grade</th>
+          <th>Bonus</th>
+          <th>Nilai Akhir</th>
+          <th>Skor Keunggulan</th>
+        </tr>`;
+
+      for (let i = 0; i < nilai.length; i++) {
+        let huruf;
+        if (nilai[i] >= 85) huruf = "A";
+        else if (nilai[i] >= 75) huruf = "B";
+        else if (nilai[i] >= 65) huruf = "C";
+        else if (nilai[i] >= 55) huruf = "D";
+        else huruf = "E";
+
+        let bonus = Math.floor(Math.random() * 10) + 1;
+        let nilaiAkhir = Math.min(nilai[i] + bonus, 100);
+
+        let skorKeunggulan = Math.pow(nilaiAkhir / 10, 2).toFixed(2);
+
+        tabel += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${nilai[i]}</td>
+            <td>${huruf}</td>
+            <td>${bonus}</td>
+            <td>${nilaiAkhir}</td>
+            <td>${skorKeunggulan}</td>
+          </tr>`;
+      }
+
+      tabel += "</table>";
+
+      let akarKuadrat = Math.sqrt(rata2).toFixed(2);
+      let pembulatanAtas = Math.ceil(rata2);
+      let pembulatanBawah = Math.floor(rata2);
+
+      output.innerHTML = `
+        <h2>HASIL NILAI</h2>
+        ${tabel}
+        <div class="hasil">
+          <strong>Nilai Tertinggi:</strong> ${nilaiTertinggi}<br>
+          <strong>Nilai Terendah:</strong> ${nilaiTerendah}<br>
+          <strong>Rata-rata:</strong> ${rata2.toFixed(2)}<br>
+          <strong>Selisih Max-Min:</strong> ${selisih}<br>
+          <strong>Akar Kuadrat Rata-rata:</strong> ${akarKuadrat}<br>
+          <strong>Pembulatan ke Atas:</strong> ${pembulatanAtas}<br>
+          <strong>Pembulatan ke Bawah:</strong> ${pembulatanBawah}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

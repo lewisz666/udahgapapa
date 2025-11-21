@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janji-Jawa.ID</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap');
+    :root {
+      --coklat: #6b4226;
+      --coklat-gelap: #3b2312;
+      --putih: #fff;
+      --abu: #777;
+      --bg: #f7f4f2;
+    }
+
+    * { 
+        margin:0; 
+        padding:0; 
+        box-sizing:border-box; 
+        scroll-behavior:smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--coklat-gelap);
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(255,255,255,0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--coklat);
+    }
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: var(--coklat-gelap);
+      font-weight: 500;
+      transition: color .3s;
+    }
+    
+    nav a:hover {
+      color: var(--coklat);
+      background-color: gray;
+      border-radius: 5px;
+
+    }
+
+    .banner {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=2000&auto=format&fit=crop')
+        center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--putih);
+    }
+    .banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5em;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .banner p {
+      margin-top: 10px;
+      font-size: 1.2em;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+    }
+
+    section {
+      padding: 80px 50px;
+    }
+    #menu {
+      background: var(--putih);
+      text-align: center;
+    }
+    #menu h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .item {
+      background: var(--bg);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform .3s;
+      flex: 0 0 250px; 
+    }
+
+    .item:hover {transform: translateY(-5px);
+    box-shadow: 10px 10px 12px rgba(0,0,0,0.05)}
+
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .item h4 {
+      margin: 15px 0 5px;
+      font-family: 'Playfair Display', serif;
+    }
+    .item p {
+      color: var(--abu);
+      margin-bottom: 15px;
+      font-size: 0.9em;
+    }
+    .take-us {
+        background:#fff8f3;
+        padding:50px 20px;
+        text-align:center;
+        font-family:Inter,system-ui
+    }
+    .take-us h2 {
+        color:#6b3f2f;
+        font-size:28px;
+        margin-bottom:24px
+    }
+    .cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+    max-width:900px;
+    margin:0 auto
+    }
+    .card { background:#fff;
+    border-radius:12px;
+    padding:16px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05)
+    }
+    .card .bx {
+      font-size: 40px;
+      color: #6b3f2f;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .card h3 { 
+    color:#6b3f2f;
+    margin-bottom:6px;
+    font-size:16px
+    }
+    .card p {
+     color:#555;
+     font-size:14px;
+     margin:0
+    }
+
+    #about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      background-color: var(--bg);
+    }
+    #about img {
+      flex: 1 1 400px;
+      width: 60%;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .about-text {
+      flex: 1 1 400px;
+      font-size: 14.3px;
+    }
+    #about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 13px;
+    }
+    #about p {
+      color: var(--abu);
+      line-height: 1.7;
+    }
+
+    #contact {
+      text-align: center;
+      background: var(--putih);
+    }
+    #contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+    #contact p {
+      color: var(--abu);
+      margin-bottom: 25px;
+    }
+    .contact-btn {
+      background: var(--coklat);
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .3s;
+    }
+    .contact-btn:hover {
+      background: var(--coklat-gelap);
+    }
+
+    footer {
+      background: var(--coklat-gelap);
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      header {padding: 15px 20px;}
+      .banner h1 {font-size: 2.5em;}
+      #about {flex-direction: column;}
+      section {padding: 60px 25px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+  <i class="bx bxs-coffee bx-bounce" style="font-size:28px; color:#6b4226;"></i> Janji Jawa
+</div>
+
+    <nav>
+      <a href="#banner">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#takeus">Take-us</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="banner" class="banner">
+    <div>
+      <h1>Good Coffee, Good People</h1>
+      <p>Rasakan nikmatnya kopi terbaik dari biji pilihan Indonesia.</p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-items">
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000&auto=format&fit=crop" alt="Espresso">
+        <h4>Espresso</h4>
+        <p>Kopi murni dengan aroma kuat dan rasa khas.</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000&auto=format&fit=crop" alt="Cappuccino">
+        <h4>Cappuccino</h4>
+        <p>Perpaduan espresso, susu, dan busa lembut.</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1727182344910-0a9e87192e20?auto=format&fit=crop&w=900&q=80" alt="Latte Rustic">
+        <h4>Latte</h4>
+        <p>Kopi susu lembut dengan cita rasa seimbang.</p>
+      </div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80" alt="Roti Baguette">
+        <h4>Roti Baguette</h4>
+        <p>Roti panggang renyah khas Prancis, nikmat disandingkan dengan kopi hangat.</p>
+    </div>
+    </div>
+  </section>
+  <section id="takeus" class="take-us">
+    <h4>Take Us With You</h4>
+    <h2>Bawa Kami Dalam Keseharian Kamu</h2>
+     <div class="cards">
+        <div class="card">
+          <i class='bx bx-baguette bx-tada'></i>
+    <h3>CATERING</h3>
+        <p>Bawa Janji Jawa ke acara kantor atau selebrasi kamu.</p>
+            </div>
+    <div class="card">
+      <i class='bx bx-coffee-togo bx-tada' style='color:#603b2a'></i>
+        <h3>COFFEE PACK</h3>
+    <p>Nikmati kopi Janji Jawa cup di rumah.</p>
+        </div>
+    <div class="card">
+      <i class='bx bxs-t-shirt bx-tada'></i>
+        <h3>MERCHANDISE</h3>
+    <p>Tunjukkan kecintaanmu pada dunia kopi.</p>
+        </div>
+    <div class="card">
+      <i class="bx bxs-shopping-bag bx-tada "></i>
+        <h3>HAMPERS</h3>
+    <p>Kirimkan kotak kopi dan mug Janji Jawa untuk orang spesial.</p>
+        </div>
+    </div>
+        </section>
+
+  <section id="about">
+    <img src="Minimalist Coffee Shop Interior.png" alt="coffe shop">
+    <div class="about-text">
+      <h2>Tentang Kami</h2>
+    <p>
+      Janji Jawa adalah kedai kopi yang berawal dari cinta kami terhadap cita rasa Nusantara. 
+      Setiap biji kopi yang kami seduh berasal dari petani lokal di tanah Jawa yang menanam dengan penuh dedikasi. 
+      Kami ingin menghadirkan rasa hangat yang tidak hanya memanjakan lidah, tetapi juga menghubungkan setiap orang dalam satu cangkir cerita.
+    </p>
+    <p>
+      Filosofi kami sederhana — “Good Coffee, Good People.” 
+      Kami percaya kopi bukan sekadar minuman, melainkan medium untuk berbagi kisah, membangun pertemanan, dan merayakan keaslian budaya Indonesia. 
+      Suara dentingan gelas, aroma biji kopi yang baru digiling, hingga tawa pelanggan di meja sudut adalah bagian dari harmoni yang kami jaga setiap hari.
+    </p>
+    <p>
+      Di Janji Jawa, kami berkomitmen pada keberlanjutan dan kearifan lokal. 
+      Kami bekerja sama dengan petani kopi yang menerapkan sistem tanam beretika dan ramah lingkungan. 
+      Setiap pembelian kopi berarti ikut mendukung kesejahteraan mereka yang menanamnya dengan hati.
+    </p>
+    <p>
+      Dari secangkir espresso yang kuat hingga latte lembut dengan latte art khas barista kami, 
+      kami ingin setiap pelanggan merasakan bahwa di balik setiap seduhan, ada janji — janji rasa, janji kehangatan, dan janji Jawa.
+    </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Hubungi Kami</h2>
+    <p>Ingin pesan kopi atau bekerja sama? Kami siap membantu Anda.</p>
+    <a href="mailto:info@JanjiJawa.id" class="contact-btn">Kirim Email</a>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Janji Jawa. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

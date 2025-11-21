@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Form Data siswa</h2>
+    <form id="forsiswa">
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama"
+    class="input-data" placeholder="Masukan nama">
+
+    <label for="nim">NIM:</label>
+    <input type="text" id="nim"
+    class="input-data" placeholder="Masukan NIM">
+        
+    <label>Jenis Kelamin</label>
+    <div class="radio-group">
+        <input type="radio" name="gender"
+        value="Laki-laki">Laki-laki 
+        <input type="radio" name="gender"
+        value="Perempuan">Perempuan
+</div>
+
+    <button type="button" onclick="tambahData()">Tambah Data</button>
+    </form>
+    <table id="tabelData">
+        <thead>
+    <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Jenis Kelamin</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+    
+    </table>
+    <div class="count">
+        Jumlah Laki-laki:<span id="jumlahLaki">
+        0</span> | 
+        Jumlah Perempuan:<span id="jumlahPerempuan">0</span>
+    </div>
+    <script>
+        let nomor = 1;
+        let jumlahLaki = 0;
+        let jumlahPerempaun = 0;
+
+        function tambahData() {
+            const nama = document.getElementById('nama') 
+            .value.trim();
+            const nim = document.getElementById('nim') 
+            .value.trim();
+
+            const genderEls = document.getElementsByClassName('gender');
+            let gender = "";
+            for (let i = 0; i < genderEls.length; i++) {
+                if (genderEls[i].cheked) {
+                    gender = genderEls[i].value;
+                    break;
+
+                }
+
+            }
+
+            if (nama === "" || nim === "" || gender === "") {
+                alert("semua field harus diisi");
+                return;
+            }
+            
+            const tabel = document.getElementById('tabeldata')
+            .getElementsByTagName('tbody')[0];
+
+            const barisBaru = tabel .insertRow();
+            barisBaru.insertCell(0)
+            .innerText = nomor++;
+            barisBaru.insertCell(1)
+            .innerText = nama;
+            barisBaru.insertCell(2)
+            .innerText = nim;
+            barisBaru.insertCell(3)
+            .innerText = gender;
+
+            if (gender === "Laki-laki") {
+                jumlahlaki++;
+            } else {
+                jumlahPerempuan++;
+            }
+
+            document.getElementById('jumlahLaki')
+            .innerText = jumlahLaki;
+            document.getElementById('jumlahPerempuan')
+            .innerText = jumlahPerempuan;
+        }
+    
+        const inputs = document.getElementsByClassName('input-data');
+        for (let i = 0; i < inputs.length; i++) {
+            inputs[i].value = "";
+        }
+        for (let i = 0; i < genderEls.length; i++) {
+            genderEls[i].cheked = false;
+
+
+
+        }
+
+
+
+
+
+
+        
+
+
+    </script>
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
